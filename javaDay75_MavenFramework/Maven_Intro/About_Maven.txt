@@ -1,0 +1,55 @@
+Agenda:
+	Maven Framework
+		Maven project
+			It is a kind of project which will simplify and download the java libraries of any version you mention
+			You have to provide 3 properites to download any java library
+				groupId --> com.flm
+				artifactId --> model
+				version
+				com.flm.model
+				com.flm.dao
+				com.flm.servlet
+				..
+				.
+				.
+				.
+			src	
+				main
+					java
+					resources
+				test
+					java
+					resources
+			pom.xml --> Project Object Model
+				groupId
+				artifactId
+				version
+			www.mvnrepository.com	
+			Always consider to download any software librray with
+				1) version is suffixed as GA
+				2) version is suffixed as Final
+				2) Nothing will me mentioned after version
+			Once maven found any dependency (java librray), it will be downloaded into our local system. For this internet is required
+			It creates a filer called : .m2
+			Using maven project, you can create wither
+				1) Java Project or --> it generates .jar file
+				2) Web project --> it generates .war file
+				
+				
+			
+			next time if you refer the same library, it wont download again instead	it fetches from our local machine
+			
+				
+		Java Project
+			src
+			bin
+			
+		Dynamic Web project
+			src
+				main
+					java
+					webapp
+						WEB-INF
+							lib
+							
+	
