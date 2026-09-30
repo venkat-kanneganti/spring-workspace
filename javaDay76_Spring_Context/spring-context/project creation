@@ -1,0 +1,9 @@
+create with java dont go to maven
+create Employee class with all getters setters, constructors
+To Test Employee class we have  to create object which is called beans in spring
+create a test employee class in the test/java folder
+create beans for employee in java/resources/spring.xml(copy from browser)
+this is the way to create bean(<bean id="e1" class="com.springboot.Employee"/>) for employee
+to test the employee in test class created object employee  to call beans from spring.xml we use ApplicationContext ctx =  new ClassPathXmlApplicationContext("spring.xml");
+calling object  Employee em = ctx.getBean("e5", Employee.class);
+In employee class we have to write tostring() to change the hash code to string data
