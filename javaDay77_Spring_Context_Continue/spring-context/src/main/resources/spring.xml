@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+<!-- passing data through setter methods -->
+    <bean id="e1" class="com.springboot.Employee">
+        <!--it internally calls setter method of Employee id,name,salary because the id,name,salary which are private, xml internally calls it-->
+        <!-- the values will be autoboxed the wrapper objects in employee has long string double here
+        in property the value will autobox which we are writing in the string-->
+        <property name="id" value="1"/>
+        <property name="name" value="venkata"/>
+        <property name="salary" value="40000"/>
+    </bean>
+    <bean id="e2" class="com.springboot.Employee">
+       <property name="id" value="2"/>
+       <property name="name" value="siva sai"/>
+       <property name="salary" value="50000"/>
+    </bean>
+    <!-- passing data through constructor -->
+    <bean id="e3" class="com.springboot.Employee">
+        <!--here index means the parameter passed in employee class constructor which is id taken as 0 name is 1 salary is 2-->
+        <constructor-arg index="0" value="3"/>
+        <constructor-arg index="1" value="kanneganti"/>
+        <constructor-arg index="2" value="39000"/>
+    </bean>
+    <bean id="e4" class="com.springboot.Employee">
+        <!--passing id with property which is setter method-->
+        <property name="id" value="4"/>
+        <!-- there is no parameter constructor for two  we have to create that-->
+        <constructor-arg index="0" value="kvss"/>
+        <constructor-arg index="1" value="55000"/>
+    </bean>
+
+    <bean id="s1" class="com.springboot.Student">
+        <property name="id" value="6"/>
+        <property name="name" value="manoj_student1"/>
+        <property name="marks" value="345.23"/>
+    </bean>
+
+</beans>

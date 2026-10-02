@@ -1,0 +1,24 @@
+add spring context in pom.xml file
+create employee class in src/java
+generate getter/setters/constructors/tostring() in employee.java
+create test employee in test/java
+create spring.xml in main/java/resources folder
+ApplicationContext ctx =  new ClassPathXmlApplicationContext("spring.xml"); call this in TestEmployee
+create beans in spring.xml like this  <bean id="e1" class="com.springboot.Employee">
+getting the data from spring.xml from this  setters and also we can call data through constructor-args
+Employee emp1 = ctx.getBean("e1", Employee.class);
+<bean id="e2" class="com.springboot.Employee">
+       <property name="id" value="2"/>
+       <property name="name" value="siva sai"/>
+       <property name="salary" value="50000"/>
+    </bean>
+
+<bean id="e3" class="com.springboot.Employee">
+        <!--here index means the parameter passed in employee class constructor which is id taken as 0 name is 1 salary is 2-->
+        <constructor-arg index="0" value="3"/>
+        <constructor-arg index="1" value="kanneganti"/>
+        <constructor-arg index="2" value="39000"/>
+    </bean>
+calling the created beans data using ctx
+Employee emp2 = ctx.getBean("e2", Employee.class);
+System.out.println(emp2);
