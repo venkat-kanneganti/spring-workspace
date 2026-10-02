@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+<!-- passing data through setter methods -->
+    <bean id="e1" class="com.springboot.Employee">
+        <!--it internally calls setter method of Employee id,name,salary because the id,name,salary which are private, xml internally calls it-->
+        <!-- the values will be autoboxed the wrapper objects in employee has long string double here
+        in property the value will autobox which we are writing in the string-->
+        <property name="id" value="1"/>
+        <property name="name" value="venkata"/>
+        <property name="address" value="Tenali"/>
+        <property name="salary" value="40000"/>
+    </bean>
+    <bean id="e2" class="com.springboot.Employee">
+        <property name="id" value="2"/>
+        <property name="name" value="siva"/>
+        <property name="address" value="Ithanagar"/>
+        <property name="salary" value="45000"/>
+    </bean>
+
+    <bean id="e3" class="com.springboot.Employee">
+       <constructor-arg index="0" value="3"/>
+    </bean>
+
+    <bean id="e4" class="com.springboot.Employee">
+        <constructor-arg index="0" value="3"/>
+        <constructor-arg index="1" value="kanneganti"/>
+    </bean>
+
+    <bean id="e5" class="com.springboot.Employee">
+        <constructor-arg index="0" value="4"/>
+        <constructor-arg index="1" value="venkat siva sai"/>
+        <constructor-arg index="2" value="Hyderabad"/>
+        <constructor-arg index="3" value="49000"/>
+    </bean>
+
+    <bean id="e6" class="com.springboot.Employee">
+        <property name="ABC" ref="e5"/>
+    </bean>
+
+    <bean id="e7" class="com.springboot.Employee">
+        <property name="DEF" value="siva"/>
+    </bean>
+
+    <bean id="e8" class="com.springboot.Employee">
+        <property name="GHI" value="venkata"/>
+    </bean>
+
+    <bean id="e9" class="com.springboot.Employee">
+        <property name="JKL" ref="e1"/>
+    </bean>
+
+</beans>
