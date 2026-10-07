@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+    <!--we have to call this to java class so we created another and give the reference in dao bean-->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <!--step3--> <!--after entering to the above bean it goes to the setDataSource method in EmployeeDaoimpl.java -->
+    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://localhost/java_jdbc"/>
+        <property name="username" value="root"/>
+        <property name="password" value="root@1234"/>
+     </bean>
+    <!--step-2-->
+    <bean id="dao" class="com.springboot.dao.EmployeeDAOImp">
+        <!--we are sending nam="datSource" xml to   refferring to above bean where the id="dataSource" calls the
+        EmployeeDAO class calls the  setDataSource method, then ref="dataSource" is injected to the above bean id="dataSource"-->
+        <property name="dataSource" ref="dataSource"/>
+    </bean>
+
+    <bean id="emp" class="com.springboot.model.Employee">
+        <property name="name" value="kanneganti"/>
+        <property name="address" value="Tenali"/>
+        <property name="salary" value="50000"/>
+    </bean>
+         
+
+</beans>

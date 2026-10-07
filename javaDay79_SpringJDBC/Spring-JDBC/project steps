@@ -1,0 +1,23 @@
+Add the dependencies in pom.xml, spring context, mysqlconnector, spring jdbc
+create packages model,dao in com.springboot src/java
+create Employee in model and generate getters setters, constructor, tostring()
+create interface as EmployeeDAO in com.springboot.EmployeeDAO
+create java class as EmployeeDAOImpl (IMPL->Implementation) and extend with EmployeeDAO override saveEmploee() method
+create a dataSource() method in EmployeeDAOImpl and pass the parameter as (DataSource dataSource)
+in spring.xml create bean for datasource and write connection properties like below
+<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://localhost/java_jdbc"/>
+        <property name="username" value="root"/>
+        <property name="password" value="root@1234"/>
+</bean>
+To call the datasource bean create another bean with id and class
+<bean id="dao" class="com.springboot.dao.EmployeeDAOImp">
+        <property name="dataSource" ref="dataSource"/>
+    </bean>
+we have to create a template to execute the query
+private JdbcTemplate jdbcTemplate;
+
+then we have to use in setDataSource() method --> jdbcTemplate = new JdbcTemplate(dataSource);
+check that in testjava class whether inseertion is successfull or not
+
