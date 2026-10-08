@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
+    <!--step-4 creating datasource-->
+
+<bean id="datasource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+    <property name="url" value="jdbc:mysql://localhost/java_jdbc"/>
+    <property name="username" value="root"/>
+    <property name="password" value="root@1234"/>
+</bean>
+    <!--step-5:creating jdbctemplate passing to employeedaoimpl-->
+    <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+        <property name="dataSource" ref="datasource"/>
+    </bean>
+    <!--step-8: creating bean for calling jdbctemplate setter method in employeedaoimpl-->
+    <bean id="dao" class="com.springboot.dao.EmployeeDaoImpl">
+        <property name="jdbcTemplate" ref="jdbcTemplate"/>
+    </bean>
+    <bean id="empSave" class="com.springboot.model.Employee">
+        <constructor-arg name="name" value="hello2"/>
+        <constructor-arg name="address" value="spring transaction testing2"/>
+        <constructor-arg name="salary" value="8000D"/>
+    </bean>
+    <bean id="empUpdate" class="com.springboot.model.Employee">
+        <constructor-arg name="id" value="24"/>
+        <constructor-arg name="name" value="Gurajada subbarao"/>
+        <constructor-arg name="address" value="Gurajada"/>
+        <constructor-arg name="salary" value="9000D"/>
+    </bean>
+    <bean id="empDelete" class="com.springboot.model.Employee">
+    <constructor-arg name="id" value="23"/>
+    </bean>
+    <!--spring transaction step-1-->
+    <tx:annotation-driven/>
+    <!--spring Transaction step-3-->
+    <bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <!-- transaction manager watches all the execution details so we have to give connection details -->
+        <property name="dataSource" ref="datasource"/>
+    </bean>
+
+
+
+</beans>

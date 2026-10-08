@@ -1,0 +1,11 @@
+Agenda:
+	Spring Transactions
+		What is Database Transaction Management ???
+			If all operations are good, then it should commit otherwise it should rollback
+		How spring handles the transaction management ???
+			1) We need to enable the transaction management
+				<tx:annotation-driven/>
+					It enables the transaction
+			2) Need to represent the transaction by using an annotation called :
+					@Transactional
+			3) Define DatasourceTransactionManager component in spring xml.
