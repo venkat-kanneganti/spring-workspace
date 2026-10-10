@@ -1,0 +1,50 @@
+Agenda:
+	Annotations can be defined at 3 leveles:
+		1) Class level
+			@WebServlet
+			@Transactional
+		2) Method level and
+			@Override
+			@Transactional
+		3) Attribute Level
+			@Autowired
+		Logging
+		-------
+		 print messages on the console or in file according to business use case
+		 logging ??
+			It is another java framework
+			.jar file
+			we have different logging frameworks available
+				log4j
+					Log4j is a Java-based logging framework that helps developers track activity in their software applications and online services
+				logback
+				.
+				.
+				.
+		Integration of log4j
+			1) add the required dependency
+				<dependency>
+					<groupId>org.apache.logging.log4j</groupId>
+					<artifactId>log4j-core</artifactId>
+					<version>2.24.3</version>
+				</dependency>
+			2) add the configuration file
+				log4j2.xml
+              Fatal < Error < warn < Info < Debug < trace --different logging levels we have to set at (root level in log4j2.xml)
+		Lombok framework
+			1) add the required dependency
+				<dependency>
+					<groupId>org.projectlombok</groupId>
+					<artifactId>lombok</artifactId>
+					<version>1.18.36</version>
+				</dependency>
+			2) It provides different annotations
+				https://projectlombok.org/features/
+				@Data
+					to generate all setter, getter, toString methods
+				@AllArgsConstructor
+					to generate all arguments constructor
+				@NoArgsConstructor
+					to generate default constructor
+
+			continued in steps of installing log4j framework and lombork framework
