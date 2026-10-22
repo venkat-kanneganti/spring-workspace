@@ -1,0 +1,27 @@
+1.) create all the urls in controller class
+2.)create all dao opertaion in dao folder  (which are database operations)
+3.)Employee row mapper is for to convert the database record which is coming from database which i want to return as employee object so that's why we
+need to implement the rowmapper interface
+4.) we need each record to represent need a model class
+5.) all the display in browser are written in jsp
+6.) instead writing in scriplets we use jstl tags for more clarity
+7.)to write jstl we need to add  below in pom.xml
+ <dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <version>3.0.1</version>
+        </dependency>
+    </dependencies>
+ 8.)we add this tag in the <%@taglib prefix="c" uri="jakarta.tags.core" %> show_employees.jsp file
+ 9.)add code instead of scriplets
+ <!-- replacing scriplets with jstl-->
+    <c:forEach items="${Emps}" var="emp">
+        <tr>
+            <td align="right"> <c:out value="${emp.id}"/> </td>
+            <td align="left"> <c:out value="${emp.name}"/> </td>
+            <td align="left"> <c:out value="${emp.address}"/> </td>
+            <td align="right"> <c:out value="${emp.salary}"/> </td>
+            <td align="center"> <a href="editEmployee?id=${emp.id}">Edit</a></td>
+            <td align="center"> <a href="deleteEmployee?id=${emp.id}">Delete</a></td>
+        </tr>
+    </c:forEach>
