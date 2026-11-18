@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: springbootproperties
+  datasource:
+    username: root
+    password: "root@1234"
+    url: jdbc:mysql://localhost/java_jdbc
+  jpa:
+    show-sql: true
