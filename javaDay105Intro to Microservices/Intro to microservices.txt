@@ -1,0 +1,63 @@
+Agenda:
+	Micro Services
+		It is a new Architechture design
+		My Application have 4 modules
+		1) Leaves
+		2) Payments
+		3) Attendanmce
+		4) HR
+		
+		EMS
+			-->	com.flm.ems.leave.controller
+				com.flm.ems.leave.service
+				com.flm.ems.leave.config
+				com.flm.ems.leave.repository
+				com.flm.ems.leave.entity
+				com.flm.ems.leave.dto
+				com.flm.ems.leave.util
+				com.flm.ems.leave.exception
+				
+				com.flm.ems.payment.controller
+				com.flm.ems.payment.service
+				com.flm.ems.payment.config
+				com.flm.ems.payment.repository
+				com.flm.ems.payment.entity
+				com.flm.ems.payment.dto
+				com.flm.ems.payment.util
+				com.flm.ems.payment.exception
+				
+				com.flm.ems.attendance.controller
+				com.flm.ems.attendance.service
+				com.flm.ems.attendance.config
+				com.flm.ems.attendance.repository
+				com.flm.ems.attendance.entity
+				com.flm.ems.attendance.dto
+				com.flm.ems.attendance.util
+				com.flm.ems.attendance.exception
+				
+				com.flm.ems.util
+				com.flm.ems.dto
+				
+		--> we need to create as 1 single artifact --> ems.war
+		--> We deploy in Tomcat
+		--> This kind of architechture is called Monolythic Architechture
+		
+		Senarios and Issues with Monolythic Architechture:
+		--------------------------------------------------
+		1) If an issues (Any Runtime exception) occured in one module, that blocks entire application.
+		2) If the application has more number modules and it requires more number of developers. It is chalenging to those many developers.
+		3) If I want to address some issues fixes for one of the modules, I need to stop the server and apply the fix. But this impact other module's functionality
+		
+		Microservice Architechture address the above issues/limitations
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
